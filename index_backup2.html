@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>粤心助梦 · 国家资助政策宣传</title>
+<link rel="icon" href="logo-team.png" type="image/png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fefcfa; --text:#1a1210; --body:#2d2824; --muted:#8a827b;
+  --accent:#ff4f00; --accent2:#2563eb; --accent3:#16a34a;
+  --accent-bg:rgba(255,79,0,0.08);
+  --border:rgba(197,192,177,0.25); --surface:#f8f4ef; --white:#ffffff;
+  --font:'Inter','PingFang SC','Microsoft YaHei','Helvetica Neue',sans-serif;
+  --shadow-sm:0 1px 3px rgba(0,0,0,0.04);
+  --shadow-md:0 4px 16px rgba(0,0,0,0.06);
+  --shadow-lg:0 8px 32px rgba(255,79,0,0.15);
+  --radius:8px;
+  --radius-lg:14px;
+  --radius-xl:20px;
+  --card-shadow:0 2px 8px rgba(0,0,0,0.04);
+  --card-hover-shadow:0 8px 28px rgba(0,0,0,0.08);
+  --card-border:1px solid rgba(197,192,177,0.20);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px;-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--font);background:var(--bg);color:var(--body);
+  line-height:1.7;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+img{max-width:100%;height:auto}
+
+/* ===== Header ===== */
+header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(255,254,251,0.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--border);
+  box-shadow:0 1px 4px rgba(0,0,0,0.03);
+}
+.hi{
+  max-width:1160px;margin:0 auto;padding:0 28px;
+  display:flex;align-items:center;justify-content:space-between;height:64px;
+}
+.hl{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.hl img{width:30px;height:30px;border-radius:50%;object-fit:cover;flex-shrink:0}
+.hl .nm{font-size:15px;font-weight:700;color:var(--text);white-space:nowrap}
+.hl .nm span{color:var(--accent)}
+nav{display:flex;gap:2px;align-items:center}
+nav a{
+  font-size:13px;font-weight:500;color:var(--body);
+  padding:6px 12px;border-radius:6px;transition:all .2s;
+}
+nav a:hover{color:var(--accent);background:var(--accent-bg);text-decoration:none}
+nav a.act{color:var(--white);background:var(--accent)}
+.mt{
+  display:none;background:none;border:none;cursor:pointer;
+  padding:4px;width:32px;height:32px;align-items:center;justify-content:center;flex-direction:column;
+  -webkit-tap-highlight-color:transparent;
+}
+.mt span{display:block;width:22px;height:2px;background:var(--text);margin:4px 0;border-radius:2px;transition:all .3s}
+.mt.open span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.mt.open span:nth-child(2){opacity:0}
+.mt.open span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+.nav-overlay{display:none}
+
+/* ===== Hero ===== */
+.hero{
+  padding:80px 28px 64px;text-align:center;position:relative;overflow:hidden;
+  background:linear-gradient(135deg,#fff5eb 0%,#fff0e0 40%,#ffe8d4 100%);
+}
+.hero .glow{
+  position:absolute;top:-140px;right:-100px;
+  width:500px;height:500px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,79,0,0.15) 0%,transparent 70%);
+  pointer-events:none;
+}
+.hero .glow2{
+  position:absolute;bottom:-120px;left:-80px;
+  width:400px;height:400px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,79,0,0.1) 0%,transparent 70%);
+  pointer-events:none;
+}
+.hc{max-width:860px;margin:0 auto;position:relative;z-index:1}
+.hero-logos{
+  display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px;
+}
+.hero-logos img{height:64px;width:auto;transition:transform .3s, filter .3s}
+.hero-logos img:hover{transform:scale(1.08);filter:drop-shadow(0 4px 8px rgba(255,79,0,0.15))}
+.hero-logos img:nth-child(3){height:52px}
+.hbadge{
+  font-size:11px;font-weight:600;color:var(--accent);
+  background:var(--accent-bg);padding:4px 14px;border-radius:20px;display:inline-block;margin-bottom:12px;
+}
+.hc h1{
+  font-size:clamp(24px,3.8vw,38px);font-weight:800;color:var(--text);
+  line-height:1.25;margin-bottom:8px;letter-spacing:-0.01em;
+}
+.hc h1 span{color:var(--accent)}
+.hsub{font-size:14px;color:var(--muted);max-width:500px;margin:0 auto 28px;line-height:1.7}
+.hcards{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;max-width:660px;margin:0 auto}
+.hcard{
+  flex:1;min-width:150px;padding:22px 16px 20px;border-radius:var(--radius-xl);
+  background:var(--white);border:var(--card-border);
+  text-align:center;transition:all .28s cubic-bezier(.34,1.56,.64,1);cursor:pointer;
+  box-shadow:var(--card-shadow);
+}
+.hcard:hover{
+  border-color:rgba(255,79,0,0.3);transform:translateY(-4px);
+  box-shadow:0 12px 32px rgba(255,79,0,0.12);background:#fcfaf7;text-decoration:none;
+}
+.hcard .ic{font-size:28px;margin-bottom:6px}
+.hcard h3{font-size:14px;font-weight:600;color:var(--text);margin-bottom:3px}
+.hcard p{font-size:12px;color:var(--muted);line-height:1.5}
+
+/* ===== Sections ===== */
+.sec{padding:72px 28px}
+.si{max-width:1160px;margin:0 auto}
+.sec-alt{background:linear-gradient(180deg,var(--bg) 0%,#faf5ef 100%)}
+.sec-dark{background:linear-gradient(180deg,#faf5ef 0%,var(--bg) 100%)}
+.slb{
+  font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;
+  color:var(--accent);margin-bottom:6px;display:inline-block;
+  background:var(--accent-bg);padding:2px 12px;border-radius:12px;
+}
+.stt{
+  font-size:clamp(22px,2.6vw,32px);font-weight:700;color:var(--text);
+  line-height:1.2;margin-bottom:28px;position:relative;
+}
+.stt::after{content:'';display:block;width:40px;height:3px;background:var(--accent);border-radius:2px;margin-top:8px}
+
+/* ===== Policy Cards ===== */
+.pg{margin-bottom:40px}
+.pg:last-child{margin-bottom:0}
+.pgh{
+  font-size:16px;font-weight:700;color:var(--text);
+  padding-bottom:10px;border-bottom:2px solid var(--accent);margin-bottom:16px;
+  display:flex;align-items:center;gap:8px;
+}
+.gr{display:grid;gap:12px}
+.gr2{grid-template-columns:repeat(auto-fill,minmax(380px,1fr))}
+.gr3{grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
+
+.pc{
+  background:var(--white);border:var(--card-border);border-radius:var(--radius-lg);
+  padding:22px;transition:all .25s;display:flex;flex-direction:column;
+  box-shadow:var(--card-shadow);
+}
+.pc:hover{border-color:rgba(255,79,0,0.2);box-shadow:var(--card-hover-shadow);background:#fcfaf7}
+.pcr{display:flex;gap:16px;align-items:flex-start}
+.pcr.pc{flex-direction:row}
+.pci{
+  width:44px;height:44px;border-radius:10px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  transition:transform .25s;
+}
+.pc:hover .pci{transform:scale(1.05)}
+.pci svg{width:22px;height:22px}
+.pcb{flex:1;min-width:0;display:flex;flex-direction:column}
+.pcb h4{font-size:15px;font-weight:600;color:var(--text);margin-bottom:4px}
+.pcb .dc{font-size:13px;color:var(--body);margin-bottom:6px;line-height:1.6}
+.pcb .hb{
+  font-size:13px;background:linear-gradient(135deg,#fff8f0,#fffeeb);
+  padding:10px 14px;border-radius:var(--radius);
+  border-left:3px solid var(--accent);margin:8px 0;line-height:1.7;
+}
+.pcb .hb strong{color:var(--accent)}
+.pcb .dt{
+  font-size:13px;color:var(--body);line-height:1.7;
+  margin-top:8px;padding-top:8px;border-top:1px solid var(--border);
+}
+.pcb .dt p{margin-bottom:3px}
+.pcb .dt ul{padding-left:16px;margin-bottom:4px}
+.pcb .dt li{margin-bottom:2px}
+.plk{
+  display:inline-flex;align-items:center;gap:4px;
+  font-size:12px;font-weight:500;color:var(--accent);
+  padding:4px 10px;border:1px solid rgba(255,79,0,0.2);border-radius:20px;
+  transition:all .2s;margin-top:auto;align-self:flex-start;
+}
+.plk:hover{background:var(--accent-bg);text-decoration:none;border-color:var(--accent)}
+.plk .arr{font-size:14px;line-height:1;transition:transform .2s}
+.plk:hover .arr{transform:translateX(2px)}
+.tg{
+  display:inline-block;font-size:11px;font-weight:500;
+  background:var(--surface);padding:2px 10px;border-radius:10px;margin:2px 4px 2px 0;color:var(--body);
+}
+
+/* Featured card */
+.pcf{
+  border:2px solid var(--accent);padding:26px;
+  display:grid;grid-template-columns:auto 1fr;gap:22px;
+  box-shadow:0 4px 20px rgba(255,79,0,0.1);
+}
+.pcf:hover{background:var(--white);box-shadow:0 8px 32px rgba(255,79,0,0.15)}
+.pcf .pci{width:52px;height:52px;border-radius:12px}
+.pcf .pci svg{width:26px;height:26px}
+.pcf .pcb h4{font-size:16px}
+
+/* Card accent - text color only */
+.price{font-size:20px;font-weight:800;color:var(--accent);line-height:1.2}
+.price-sm{font-size:16px;font-weight:700;color:var(--accent);line-height:1.3}
+.price-blue{color:var(--accent2)}
+.price-green{color:var(--accent3)}
+
+/* ===== Activities ===== */
+.cw{
+  position:relative;overflow:hidden;border-radius:var(--radius-xl);
+  border:var(--card-border);background:var(--white);margin-bottom:20px;
+  box-shadow:var(--card-shadow);
+}
+.ct{
+  display:flex;transition:transform .4s ease;overflow-x:auto;
+  scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
+}
+.ct::-webkit-scrollbar{display:none}
+.cs{
+  flex:0 0 100%;scroll-snap-align:start;
+  min-height:240px;display:flex;align-items:center;justify-content:center;
+  flex-direction:column;gap:6px;padding:36px 24px;
+  background:var(--surface);color:var(--muted);font-size:14px;
+}
+.cs .ph{font-size:40px}
+.cds{display:flex;justify-content:center;gap:8px;padding:8px 0}
+.cd{
+  width:8px;height:8px;border-radius:50%;background:var(--border);
+  border:none;cursor:pointer;transition:all .3s;padding:0;
+}
+.cd.act{background:var(--accent);width:24px;border-radius:4px}
+.ag{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.ac{
+  border:var(--card-border);border-radius:var(--radius-lg);
+  padding:22px 18px;background:var(--white);text-align:center;transition:all .25s;
+  box-shadow:var(--card-shadow);display:flex;flex-direction:column;align-items:center;
+}
+.ac:hover{border-color:rgba(255,79,0,0.2);transform:translateY(-3px);box-shadow:var(--card-hover-shadow);background:#fcfaf7}
+.ac .dt{font-size:11px;font-weight:600;color:var(--accent);margin-bottom:4px}
+.ac h4{font-size:14px;font-weight:600;color:var(--text);margin-bottom:4px}
+.ac p{font-size:12px;color:var(--muted);line-height:1.5;max-width:280px}
+.ac .lo{
+  display:inline-flex;align-items:center;gap:3px;font-size:11px;color:var(--accent);
+  margin-top:8px;padding:4px 10px;border:1px solid rgba(255,79,0,0.15);border-radius:20px;
+  transition:all .2s;
+}
+.ac .lo:hover{background:var(--accent-bg);text-decoration:none;border-color:var(--accent)}
+
+/* ===== Calculator ===== */
+.cw2{
+  background:var(--white);border:var(--card-border);border-radius:var(--radius-xl);
+  padding:28px;display:grid;grid-template-columns:1fr 1fr;gap:28px;
+  box-shadow:var(--card-shadow);
+}
+.cg{margin-bottom:14px}
+.cl{
+  display:block;font-size:13px;font-weight:600;color:var(--text);margin-bottom:5px;
+}
+.cl .nt{font-weight:400;color:var(--muted);font-size:12px}
+.ci{
+  width:100%;padding:10px 14px;border:1px solid var(--border);
+  border-radius:var(--radius);font-size:15px;font-family:var(--font);
+  background:var(--bg);color:var(--text);transition:border-color .2s, box-shadow .2s;
+}
+.ci:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(255,79,0,0.1)}
+.csm{width:140px}
+.cr{display:flex;gap:12px;align-items:flex-end}
+.cr .cg{flex:1;margin-bottom:0}
+.cr2{display:flex;gap:12px}
+.cr2 .cg{flex:1}
+.crs{
+  background:linear-gradient(135deg,#fff8f0 0%,#fffefb 100%);
+  border-radius:var(--radius-xl);padding:24px;
+  display:flex;flex-direction:column;gap:6px;justify-content:center;
+}
+.crr{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid rgba(197,192,177,0.3)}
+.crr:last-child{border-bottom:none}
+.crr .lb{font-size:13px;color:var(--muted)}
+.crr .vl{font-size:16px;font-weight:700;color:var(--text)}
+.crr .vl.gn{color:#1a8a3f}
+.crh{background:var(--accent);color:var(--white)!important;padding:10px 16px!important;border-radius:var(--radius);margin-top:4px;border-bottom:none!important}
+.crh .lb{color:rgba(255,255,255,0.8)!important}
+.crh .vl{color:var(--white)!important}
+.cd2{font-size:12px;color:var(--muted);margin-top:2px;line-height:1.5}
+
+/* ===== FAQ ===== */
+.fql{display:flex;flex-direction:column;gap:8px}
+.fqi{
+  border:var(--card-border);border-radius:var(--radius-lg);
+  padding:16px 20px;background:var(--white);transition:border-color .2s, box-shadow .2s;
+}
+.fqi:hover{border-color:rgba(255,79,0,0.15);box-shadow:var(--card-shadow)}
+.fqi .qt{font-size:14px;font-weight:600;color:var(--text);margin-bottom:2px}
+.fqi .qa{font-size:13px;color:var(--body);line-height:1.6}
+
+/* ===== Anti-fraud ===== */
+.fs{margin-top:28px}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px;margin-bottom:14px}
+.fc{
+  border:var(--card-border);border-radius:var(--radius-lg);padding:18px 20px;
+  background:var(--white);border-left:4px solid var(--accent);
+  transition:box-shadow .2s, border-color .2s;
+}
+.fc:hover{box-shadow:var(--card-shadow)}
+.fc h4{font-size:14px;font-weight:600;color:var(--text);margin-bottom:4px}
+.fc p{font-size:12px;color:var(--muted);line-height:1.6}
+.ft{
+  background:var(--white);border:var(--card-border);border-radius:var(--radius-lg);
+  padding:18px 20px;margin-top:10px;transition:box-shadow .2s, border-color .2s;
+}
+.ft:hover{box-shadow:var(--card-shadow)}
+.ft h4{font-size:14px;font-weight:600;color:var(--text);margin-bottom:6px}
+.ft ul{padding-left:18px}
+.ft li{font-size:13px;color:var(--body);margin-bottom:4px;line-height:1.6}
+.ft .hl{color:var(--accent);font-weight:600}
+
+/* ===== Contact ===== */
+.ctw{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.ctl{display:flex;flex-direction:column;gap:8px}
+.ctr{
+  display:flex;align-items:center;gap:12px;
+  padding:14px 16px;border:var(--card-border);border-radius:var(--radius-lg);
+  background:var(--white);min-height:56px;transition:box-shadow .2s, border-color .2s;
+}
+.ctr:hover{border-color:rgba(255,79,0,0.2);box-shadow:var(--card-shadow)}
+.ctr .ic{font-size:20px;width:32px;text-align:center;flex-shrink:0}
+.ctr .nf{flex:1}
+.ctr .nf .lb{font-size:11px;color:var(--muted);line-height:1.4}
+.ctr .nf .vl{font-size:15px;font-weight:600;color:var(--text);line-height:1.4}
+.ctr .nf .vl.ph{font-size:19px;color:var(--accent)}
+
+/* ===== Social ===== */
+.sb{
+  border:var(--card-border);border-radius:var(--radius-xl);
+  padding:28px 24px;text-align:center;background:var(--white);
+  box-shadow:var(--card-shadow);
+}
+.sb h4{font-size:16px;font-weight:600;color:var(--text);margin-bottom:4px}
+.sb .ht2{font-size:12px;color:var(--muted);margin-bottom:20px}
+.sg{
+  display:grid;grid-template-columns:repeat(5,1fr);gap:10px;
+}
+.sc{
+  border:var(--card-border);border-radius:var(--radius-lg);
+  padding:16px 8px;text-align:center;background:var(--white);transition:all .25s;
+}
+.sc:hover{border-color:rgba(255,79,0,0.2);transform:translateY(-2px);box-shadow:var(--card-shadow);background:#fcfaf7}
+.sc .ic{font-size:24px;margin-bottom:4px}
+.sc .ic svg{width:28px;height:28px;display:block;margin:0 auto}
+.sc .nm2{font-size:12px;font-weight:600;color:var(--text);margin-bottom:6px}
+.sc img{border-radius:var(--radius);display:block;margin:0 auto;width:70px;height:70px}
+.sc .st2{font-size:10px;color:var(--muted);margin-top:4px}
+
+/* ===== Footer ===== */
+footer{
+  background:var(--surface);color:var(--body);padding:28px 24px;text-align:center;
+  font-size:12px;line-height:1.8;
+}
+footer strong{color:var(--text)}
+.footer-logos{
+  display:flex;justify-content:center;align-items:center;gap:18px;margin-bottom:18px;flex-wrap:wrap;
+}
+.footer-logos img{height:48px;width:auto;transition:opacity .2s}
+.footer-logos img:hover{opacity:0.8}
+.footer-logos img:nth-child(3){height:40px}
+
+/* ===== Responsive ===== */
+@media(max-width:960px){
+  .gr2{grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
+}
+@media(max-width:900px){
+  .cw2{grid-template-columns:1fr}
+  .ctw{grid-template-columns:1fr}
+  .gr2{grid-template-columns:1fr}
+  .pcf{grid-template-columns:1fr;gap:14px}
+}
+@media(max-width:768px){
+  /* Nav */
+  nav{position:fixed;top:64px;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--border);padding:16px 24px;display:none;flex-direction:column;z-index:99;box-shadow:0 8px 24px rgba(0,0,0,0.08)}
+  nav.open{display:flex}
+  nav a{margin:4px 0;font-size:15px;padding:10px 12px;border-radius:8px}
+  .mt{display:flex}
+  .nav-overlay.open{display:block;position:fixed;top:64px;left:0;right:0;bottom:0;background:rgba(0,0,0,0.15);z-index:98}
+  .sec{padding:52px 20px}
+  .hero{padding:44px 20px 32px}
+  .hero-logos img{height:48px}
+  .hero-logos img:nth-child(3){height:40px}
+  .hl .nm{font-size:14px}
+  .hl img{width:26px;height:26px}
+  .hcard{min-width:130px;padding:16px 12px}
+  .gr3{grid-template-columns:1fr}
+  .cr{flex-direction:column;gap:8px}
+  .csm{width:100%}
+  .cr2{flex-direction:column;gap:8px}
+  .ag{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+  /* Social: 3 columns on tablet */
+  .sg{grid-template-columns:repeat(3,1fr);gap:10px}
+}
+@media(max-width:480px){
+  .hero{padding:36px 16px 28px}
+  .sec{padding:44px 16px}
+  .hi{padding:0 16px}
+  .hero-logos{gap:10px}
+  .hero-logos img{height:40px}
+  .hero-logos img:nth-child(3){height:34px}
+  .hc h1{font-size:22px}
+  .hcards{flex-direction:column;gap:10px}
+  .hcard{min-width:0;width:100%}
+  .pc{padding:16px}
+  .pcf{padding:18px}
+  .pcr{flex-direction:column;gap:12px}
+  .pcr .pci{width:40px;height:40px}
+  .gr2{grid-template-columns:1fr}
+  .gr3{grid-template-columns:1fr}
+  .sg{grid-template-columns:repeat(2,1fr);gap:8px}
+  .sc{padding:10px 6px}
+  .sc img{width:60px;height:60px}
+  .cw2{padding:20px}
+  .crs{padding:18px}
+  .crr{padding:6px 0}
+  .crr .vl{font-size:14px}
+  .fqi{padding:12px 14px}
+  .fqi .qt{font-size:13px}
+  .fqi .qa{font-size:12px}
+  .ctr{padding:10px 12px;min-height:48px}
+  .ctr .nf .vl{font-size:14px}
+  .ctr .nf .vl.ph{font-size:17px}
+  .stt{font-size:20px;margin-bottom:20px}
+  .footer-logos{gap:12px}
+  .footer-logos img{height:36px}
+  .footer-logos img:nth-child(3){height:30px}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="hi">
+  <div class="hl">
+    <img src="logo-header.jpg" alt="粤心助梦" width="30" height="30">
+    <div class="nm">粤心助梦 <span>·</span> 政策宣传</div>
+  </div>
+  <nav id="nav">
+    <a href="#p">资助政策</a>
+    <a href="#a">活动纪实</a>
+    <a href="#c">费用估算</a>
+    <a href="#f">常见问题</a>
+    <a href="#ct">联系我们</a>
+  </nav>
+  <button class="mt" id="menuToggle" aria-label="菜单">
+    <span></span><span></span><span></span>
+  </button>
+</div>
+<div class="nav-overlay" id="navOverlay"></div>
+</header>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="glow"></div>
+  <div class="glow2"></div>
+  <div class="hc">
+    <div class="hero-logos">
+      <img src="logo-gduf.png" alt="广东金融学院">
+      <img src="logo-intl.png" alt="国际教育学院">
+      <img src="logo-project.png" alt="百千万工程">
+      <img src="logo-heart.png" alt="粤心助梦">
+      <img src="logo-team.png" alt="粤心助梦">
+    </div>
+    <div class="hbadge">
+      广东金融学院 · 粤心助梦突击队
+    </div>
+    <h1>国家不会让任何一个大学生<br>因没钱而<span>失学</span></h1>
+    <p class="hsub">2026年暑期，我们把国家资助和助学贷款政策送进乡镇，帮每一个有需要的家庭了解政策、申请资助。</p>
+    <div class="hcards">
+      <a class="hcard" href="#p"><div class="ic">📖</div><h3>资助政策</h3><p>助学贷款·奖助学金·广东政策</p></a>
+      <a class="hcard" href="#a"><div class="ic">📸</div><h3>活动纪实</h3><p>看政策走进乡镇一线</p></a>
+      <a class="hcard" href="#c"><div class="ic">🧮</div><h3>费用估算</h3><p>贷多少·还多少·立马算清</p></a>
+    </div>
+  </div>
+</section>
+
+<!-- Policies -->
+<section class="sec" id="p">
+<div class="si">
+  <div class="slb">POLICIES</div>
+  <h2 class="stt">资助政策</h2>
+
+  <!-- 助学贷款 -->
+  <div class="pg">
+    <div class="pgh">💰 助学贷款</div>
+    <div class="gr">
+      <div class="pc pcf">
+        <div class="pci" style="background:#fff0e6">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#ff4f00" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M12 10v4"/><path d="M10 12h4"/></svg>
+        </div>
+        <div class="pcb">
+          <h4>生源地信用助学贷款（国开行承办）</h4>
+          <div class="dc">在校期间利息全额由财政贴息，毕业后低利率还款。无需抵押、无需担保。</div>
+          <div class="hb">
+            <strong>额度：</strong>本专科 ≤ 20,000元/年 · 研究生 ≤ 25,000元/年<br>
+            <strong>利率：</strong>LPR5Y减70个基点（目前约3.25%）<br>
+            <strong>期限：</strong>剩余学制+15年，最长22年
+          </div>
+          <div class="dt">
+            <p style="font-weight:700;color:var(--text);margin-bottom:4px">首次贷款流程（4步）</p>
+            <ol style="padding-left:18px;margin-bottom:6px">
+              <li style="margin-bottom:3px"><strong>线上注册：</strong>在国开行助学贷款系统（sls.cdb.com.cn）或手机APP注册，填写信息并导出申请表</li>
+              <li style="margin-bottom:3px"><strong>准备材料：</strong>本人身份证、共同借款人身份证、户口本、录取通知书（或学生证）、申请表</li>
+              <li style="margin-bottom:3px"><strong>现场签约：</strong>和共同借款人一起前往户籍所在县（市、区）教育局资助中心，签订贷款合同</li>
+              <li style="margin-bottom:3px"><strong>开学交回执：</strong>到校报到后将贷款回执交给学校，学校录入系统后银行放款</li>
+            </ol>
+            <p><strong>续贷：</strong>在线办理即可，共同借款人可远程授权，不用再跑教育局</p>
+            <p><strong>还款说明：</strong>在校期间0元（国家全额贴息）→ 毕业后5年宽限期只还利息 → 第6年起还本付息（分10年）。提前还款免违约金。</p>
+          </div>
+          <a class="plk" href="https://sls.cdb.com.cn" target="_blank"><span class="arr">›</span> 国开行助学贷款系统</a>
+          <a class="plk" href="https://www.xszz.edu.cn" target="_blank"><span class="arr">›</span> 全国学生资助管理中心</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 奖助学金 -->
+  <div class="pg">
+    <div class="pgh">🏆 奖助学金</div>
+    <div class="gr gr3">
+      <div class="pc">
+        <div class="pcb">
+          <h4>国家奖学金</h4>
+          <div class="price price-blue">10,000元/年</div>
+          <div class="dc">荣誉等级最高的奖学金，奖励特别优秀的本科生。2024年起金额从8,000提至10,000元。</div>
+          <div class="hb">
+            <strong>申请条件</strong><br>
+            大二及以上 · 成绩排名前10% · 综合素质优秀<br>
+            <strong>全国名额：</strong>每年约12万名本科生
+          </div>
+          <div class="dt">
+            <p><strong>申请时间：</strong>每年9-10月，向所在学校申请</p>
+            <p><strong>申请方式：</strong>填写国家奖学金申请表，提交成绩单及获奖证明</p>
+            <p><strong>注意事项：</strong>可同时申请国家助学金，不可与国家励志奖学金兼得</p>
+          </div>
+          <a class="plk" href="https://www.xszz.edu.cn/n41/n61/c6739/content.html" target="_blank"><span class="arr">›</span> 查看政策全文</a>
+        </div>
+      </div>
+      <div class="pc">
+        <div class="pcb">
+          <h4>国家励志奖学金</h4>
+          <div class="price price-blue">6,000元/年</div>
+          <div class="dc">奖励品学兼优的家庭经济困难学生，2024年起从5,000提至6,000元。</div>
+          <div class="hb">
+            <strong>申请条件</strong><br>
+            大二及以上 · 经困难生认定 · 成绩排名前50%
+          </div>
+          <div class="dt">
+            <p><strong>申请时间：</strong>每年9-10月</p>
+            <p><strong>申请方式：</strong>先参加困难认定，通过后提交励志奖学金申请</p>
+            <p><strong>注意事项：</strong>可与国家助学金同时拿（6,000+3,700=9,700元/年），不能与国奖兼得</p>
+          </div>
+          <a class="plk" href="https://www.xszz.edu.cn/n41/n61/c6739/content.html" target="_blank"><span class="arr">›</span> 查看政策全文</a>
+        </div>
+      </div>
+      <div class="pc">
+        <div class="pcb">
+          <h4>国家助学金</h4>
+          <div class="price price-green">平均3,700元/年</div>
+          <div class="dc">分2-3档，最高档5,000元/年。大一即可申请，覆盖面最广的资助项目。</div>
+          <div class="hb">
+            <strong>申请条件</strong><br>
+            大一就可申请 · 经困难认定 · 退役士兵免认定直接享受
+          </div>
+          <div class="dt">
+            <p><strong>申请时间：</strong>入学后参加困难认定，认定通过后申请对应档次</p>
+            <p><strong>发放方式：</strong>每学期发放一半，分两次到账</p>
+            <p><strong>注意事项：</strong>与所有奖学金都不冲突，可叠加获得</p>
+          </div>
+          <a class="plk" href="https://www.xszz.edu.cn/n41/n61/c6739/content.html" target="_blank"><span class="arr">›</span> 查看政策全文</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 入学保障 -->
+  <div class="pg">
+    <div class="pgh">🚪 入学保障 &amp; 校内其他资助</div>
+    <div class="gr gr2">
+      <div class="pc pcr">
+        <div class="pci" style="background:#fff0e6">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#ff4f00" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </div>
+        <div class="pcb">
+          <h4>绿色通道</h4>
+          <div class="dc">入学时暂时交不起学费？走绿色通道先办入学手续，之后再通过贷款、助学金解决。</div>
+          <div class="dt">
+            <p><strong>如何办理：</strong>报到当天到学校"绿色通道"窗口提交申请表，学校先安排入学，入学后尽快申请助学贷款或助学金</p>
+            <p><strong>适用对象：</strong>所有暂时无法足额缴纳学费的新生，无论是否已办理贷款，均可申请</p>
+          </div>
+          <a class="plk" href="https://www.xszz.edu.cn" target="_blank"><span class="arr">›</span> 全国学生资助管理中心</a>
+        </div>
+      </div>
+      <div class="pc pcr">
+        <div class="pci" style="background:#fff0e6">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#ff4f00" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        </div>
+        <div class="pcb">
+          <h4>勤工助学</h4>
+          <div class="dc">学校提供校内岗位，学生利用课余时间工作赚取报酬，不影响学业。</div>
+          <div class="dt">
+            <p><strong>工作时间：</strong>每周不超过8小时，每月不超过40小时</p>
+            <p><strong>报酬标准：</strong>不低于当地最低小时工资（目前约18-22元/小时）</p>
+            <p><strong>申请方式：</strong>入学后向学校勤工助学中心咨询，申请校内岗位</p>
+          </div>
+        </div>
+      </div>
+      <div class="pc pcr">
+        <div class="pci" style="background:#fff0e6">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#ff4f00" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div class="pcb">
+          <h4>校内困难补助 &amp; 学费减免</h4>
+          <div class="dc">各高校设有临时困难补助、特殊困难补助和学费减免制度，遇突发困难可申请。</div>
+          <div class="dt">
+            <p><strong>临时困难补助：</strong>家庭遭遇突发变故（如灾害、疾病等），可向学校申请一次性补助</p>
+            <p><strong>学费减免：</strong>特别困难学生可申请减免部分或全部学费，具体政策各校不同</p>
+            <p><strong>申请方式：</strong>向辅导员或学校资助中心咨询，提交相关证明</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 广东政策 -->
+  <div class="pg">
+    <div class="pgh">📍 广东省专属政策</div>
+    <div class="gr gr2">
+      <div class="pc pcr">
+        <div class="pci" style="background:#fff0e6">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#ff4f00" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <div class="pcb">
+          <h4>家庭经济困难大学新生资助</h4>
+          <div class="dc">广东户籍大一新生，符合家庭经济困难认定条件，可获一次性资助。</div>
+          <div class="hb">
+            <strong>资助金额：</strong>最高<strong>6,000元</strong>（一次性）<br>
+            <strong>申请条件：</strong>广东户籍 · 大一新生 · 经家庭经济困难认定
+          </div>
+          <div class="dt">
+            <p><strong>省内就读：</strong>向所在学校提交申请，学校评定后发放</p>
+            <p><strong>省外就读：</strong>向户籍所在地县（市、区）教育局申请</p>
+          </div>
+          <a class="plk" href="https://edu.gd.gov.cn" target="_blank"><span class="arr">›</span> 广东省教育厅</a>
+        </div>
+      </div>
+      <div class="pc pcr">
+        <div class="pci" style="background:#fff0e6">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#ff4f00" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div class="pcb">
+          <h4>南粤扶残 · 基层就业补偿 · 农村从教退费</h4>
+          <div class="dc">广东专项资助政策，覆盖残疾学生、基层就业和农村从教的毕业生。</div>
+          <div class="hb">
+            <strong>南粤扶残助学：</strong>残疾大学生一次性资助10,000~30,000元（分残疾等级）<br>
+            <strong>基层就业补偿：</strong>到粤东西北基层就业满3年，最高补偿20,000元/年<br>
+            <strong>农村从教退费：</strong>到农村学校任教，退还在校期间学费8,000元/年×4年
+          </div>
+          <div class="dt">
+            <p>以上各项均为广东省特有政策，具体申请流程可咨询学校资助中心或当地教育局。</p>
+          </div>
+          <a class="plk" href="https://edu.gd.gov.cn" target="_blank"><span class="arr">›</span> 广东省教育厅</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 补偿代偿 -->
+  <div class="pg">
+    <div class="pgh">🎖️ 补偿代偿</div>
+    <div class="gr gr2">
+      <div class="pc pcr">
+        <div class="pci" style="background:#fff0e6">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#ff4f00" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        </div>
+        <div class="pcb">
+          <h4>服兵役学费补偿 · 贷款代偿</h4>
+          <div class="dc">应征入伍服义务兵役的高校学生（含新生），国家补偿学费或代偿助学贷款。</div>
+          <div class="hb">
+            <strong>补偿标准：</strong>本专科 ≤ 20,000元/年 · 研究生 ≤ 25,000元/年<br>
+            <strong>退役后待遇：</strong>学费减免 + 直接享受国家助学金3,700元/年（免困难认定）
+          </div>
+          <div class="dt">
+            <p><strong>适用对象：</strong>高校在校生、应届毕业生、被高校录取的新生</p>
+            <p><strong>申请方式：</strong>入伍前登录全国征兵网申请，退役后向学校提交相关材料</p>
+          </div>
+          <a class="plk" href="http://www.moe.gov.cn" target="_blank"><span class="arr">›</span> 教育部官网</a>
+        </div>
+      </div>
+      <div class="pc pcr">
+        <div class="pci" style="background:#fff0e6">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#ff4f00" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        </div>
+        <div class="pcb">
+          <h4>三支一扶 · 基层就业补偿代偿</h4>
+          <div class="dc">毕业到基层就业满3年或参加「三支一扶」期满合格，可申请学费补偿或助学贷款代偿。</div>
+          <div class="hb">
+            <strong>补偿标准：</strong>本专科 ≤ 20,000元/年，研究生 ≤ 25,000元/年<br>
+            <strong>适用地区：</strong>粤东西北地区及中西部地区
+          </div>
+          <a class="plk" href="http://www.moe.gov.cn" target="_blank"><span class="arr">›</span> 教育部官网</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- Activities -->
+<section class="sec sec-alt" id="a">
+<div class="si">
+  <div class="slb">ACTIVITIES</div>
+  <h2 class="stt">活动纪实</h2>
+
+  <div class="cw">
+    <div class="ct" id="cTrack">
+      <div class="cs">
+        <div class="ph">📷</div>
+        <p>活动现场照片即将上线</p>
+        <p style="font-size:12px">后续补充宣讲会、入户走访等照片</p>
+      </div>
+    </div>
+    <div class="cds">
+      <button class="cd act" data-i="0"></button>
+    </div>
+  </div>
+
+  <div style="max-width:640px;margin:24px auto 0">
+    <div style="border-radius:var(--radius-xl);overflow:hidden;box-shadow:var(--card-shadow);background:var(--white);padding:16px">
+      <iframe src="//player.bilibili.com/player.html?bvid=BV17WMG69EUi&autoplay=0&high_quality=1" frameborder="0" allowfullscreen="true" style="width:100%;aspect-ratio:16/9;border-radius:var(--radius-lg);display:block"></iframe>
+      <p style="font-size:12px;color:var(--muted);margin-top:12px;text-align:center">? 粤心助梦突击队集结完毕！前往广宁中学开展政策宣讲</p>
+    </div>
+  </div>
+
+  <div class="ag">
+    <div class="ac">
+      <div class="dt">📅 2026年7月</div>
+      <h4>整装待发</h4>
+      <p>团队集结完毕，前往广宁中学开展宣讲。</p>
+    </div>
+    <div class="ac">
+      <div class="dt">🎯 进行中</div>
+      <h4>广宁中学对接会</h4>
+      <p>与校方召开合作对接会，落实安排。</p>
+      <a class="lo" href="#" onclick="alert('推文链接待补充');return false">查看相关推文</a>
+    </div>
+    <div class="ac">
+      <div class="dt">📋 进行中</div>
+      <h4>入户走访</h4>
+      <p>走进学生家庭，面对面宣传政策。</p>
+      <a class="lo" href="#" onclick="alert('推文链接待补充');return false">查看相关推文</a>
+    </div>
+    <div class="ac">
+      <div class="dt">📱 即将上线</div>
+      <h4>新媒体宣传</h4>
+      <p>短视频、公众号同步更新。</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- Calculator -->
+<section class="sec" id="c">
+<div class="si">
+  <div class="slb">CALCULATOR</div>
+  <h2 class="stt">贷款费用计算</h2>
+
+  <div class="cw2">
+    <div>
+      <div class="cg">
+        <label class="cl">学历层次</label>
+        <select class="ci" id="eduLevel">
+          <option value="ug">本科</option>
+          <option value="college">专科</option>
+          <option value="m">硕士</option>
+          <option value="ph">博士</option>
+        </select>
+      </div>
+      <div class="cr">
+        <div class="cg">
+          <label class="cl">学制（年）</label>
+          <select class="ci csm" id="eduYears"></select>
+        </div>
+        <div class="cg">
+          <label class="cl">每年借款（元）</label>
+          <input type="number" class="ci csm" id="loanAmount" value="12000" step="1000">
+        </div>
+      </div>
+      <div class="cg">
+        <label class="cl">年利率（%）<span class="nt"> — LPR5Y-70bp ≈ 3.25%</span></label>
+        <input type="number" class="ci" id="interestRate" value="3.25" step="0.05" min="1" max="10" style="max-width:200px">
+      </div>
+      <div class="cd2">本专科上限20,000元/年，研究生25,000元/年。毕业后5年宽限期只还利息。</div>
+    </div>
+
+    <div class="crs">
+      <div class="crr"><span class="lb">总借款</span><span class="vl" id="rTotal">48,000 元</span></div>
+      <div class="crr"><span class="lb">在校期间（应还）</span><span class="vl gn" id="rSchool">0 元（国家贴息）</span></div>
+      <div class="crr"><span class="lb">宽限期每年利息</span><span class="vl" id="rGraceYear">1,560 元</span></div>
+      <div class="crr"><span class="lb">宽限期每月利息</span><span class="vl" id="rGraceMonth">130 元</span></div>
+      <div class="crr"><span class="lb">还款期每月本息</span><span class="vl" id="rRepayMonth">469 元</span></div>
+      <div class="crr crh"><span class="lb">总利息</span><span class="vl" id="rTotalInterest">15,600 元</span></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- FAQ -->
+<section class="sec sec-alt" id="f">
+<div class="si">
+  <div class="slb">FAQ &amp; SAFETY</div>
+  <h2 class="stt" style="margin-bottom:20px">常见问题</h2>
+
+  <div class="fql">
+    <div class="fqi"><div class="qt">Q：申请助学贷款需要抵押或担保吗？</div><div class="qa">不需要。生源地信用助学贷款是信用贷款，无需抵押、无需担保，学生和共同借款人（通常是父母）一起去县教育局签约即可。</div></div>
+    <div class="fqi"><div class="qt">Q：大一新生可以申请助学金吗？</div><div class="qa">可以。大一就能申请，入学后参加家庭经济困难认定即可。平均3,700元/年，最高5,000元/年。</div></div>
+    <div class="fqi"><div class="qt">Q：什么是困难认定？怎么认定？</div><div class="qa">家庭经济困难认定是申请助学金和国家励志奖学金的前置步骤。入学后学校会组织填写《家庭经济困难认定申请表》，勾选困难等级，并提供相关证明材料（如低保证、建档立卡证明、家庭收入证明等）。学校审核通过后即可申请相应资助。</div></div>
+    <div class="fqi"><div class="qt">Q：贷款金额是填多少就批多少吗？</div><div class="qa">按学费+住宿费+生活费缺口核定，按实际需要申请，合理范围内都能获批。</div></div>
+    <div class="fqi"><div class="qt">Q：申请了贷款还没放款，能先上学吗？</div><div class="qa">可以。走绿色通道先办入学手续，贷款到账后再补交学费。这是国家规定所有大学必须设立的制度。</div></div>
+    <div class="fqi"><div class="qt">Q：共同借款人可以是其他人吗？</div><div class="qa">共同借款人原则上为父母，父母不在身边或丧失劳动能力的，可由近亲属（25-60周岁）担任。需要一起到县教育局现场签约。</div></div>
+    <div class="fqi"><div class="qt">Q：毕业后还不上贷款怎么办？</div><div class="qa">毕业后有5年宽限期只还利息。确实有困难可申请还款救助或展期，主动联系县资助中心。</div></div>
+    <div class="fqi"><div class="qt">Q：奖学金和助学金可以同时拿吗？</div><div class="qa">助学金和奖学金不冲突。但国家奖学金和国家励志奖学金同一学年只能拿一个。</div></div>
+    <div class="fqi"><div class="qt">Q：提前还款有违约金吗？</div><div class="qa">没有。随时可以提前还款，不收任何违约金。</div></div>
+    <div class="fqi"><div class="qt">Q：研究生和本科生贷款额度一样吗？</div><div class="qa">本专科最高20,000元/年，硕士、博士最高25,000元/年。</div></div>
+    <div class="fqi"><div class="qt">Q：续贷需要再跑县教育局吗？</div><div class="qa">不用。在线提交续贷声明即可，共同借款人也可远程授权。</div></div>
+    <div class="fqi"><div class="qt">Q：我是广东人/外省人，去哪里办贷款？</div><div class="qa">无论户籍在哪里，都到户籍所在地的县（市、区）教育局资助中心办理。例如你家在广东某个县，就去那个县的教育局。入学前办完即可。</div></div>
+  </div>
+
+  <div class="fs">
+    <h3 style="font-size:16px;font-weight:600;color:var(--text);margin-bottom:14px">🚨 防诈骗专区</h3>
+    <div class="fg">
+      <div class="fc">
+        <h4>「注销账户」骗局</h4>
+        <p>冒充银行客服说你的贷款账户要「注销」，否则影响征信。记住：助学贷款不存在「注销账户」，国开行不会打电话让你转账。直接挂断，打95593核实。</p>
+      </div>
+      <div class="fc">
+        <h4>校园贷不是助学贷款</h4>
+        <p>助学贷款利率约3.25%、国家贴息；校园贷实际利率30%+、暴力催收。缺钱了唯一的选择是国家助学贷款。</p>
+      </div>
+      <div class="fc">
+        <h4>所有资助都不需要先交钱</h4>
+        <p>不管叫「手续费」「保证金」「激活费」——通通不要给。任何要你先转账的「资助」都是诈骗。</p>
+      </div>
+    </div>
+
+    <div class="ft">
+      <h4>🔍 常见诈骗手法</h4>
+      <ul>
+        <li><strong>冒充教育局：</strong>说你有助学金要发，先交「手续费」「激活费」</li>
+        <li><strong>冒充银行：</strong>说贷款账户要注销，要求转账到「安全账户」</li>
+        <li><strong>冒充老师：</strong>在QQ/微信群通知缴纳「报名费」「材料费」</li>
+        <li><strong>「校园贷」低息诱惑：</strong>以「低息」「无抵押」为名，实际利率翻几十倍</li>
+      </ul>
+    </div>
+    <div class="ft">
+      <h4>🛡️ 三条铁律</h4>
+      <ul>
+        <li><span class="hl">① 要你先交钱的资助，全是假的。</span></li>
+        <li><span class="hl">② 别把银行卡号、密码、验证码告诉任何人。</span></li>
+        <li><span class="hl">③ 有疑问联系学校或当地教育局。</span>自己拨打95593核实。</li>
+      </ul>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- Contact -->
+<section class="sec" id="ct">
+<div class="si">
+  <div class="slb">CONTACT</div>
+  <h2 class="stt">联系我们</h2>
+
+  <div class="ctw">
+    <div class="ctl">
+      <div class="ctr">
+        <div class="ic">📞</div>
+        <div class="nf"><div class="lb">助学贷款官方热线</div><div class="vl ph">95593</div><div class="lb" style="font-size:10px">国家开发银行 · 生源地信用助学贷款</div></div>
+      </div>
+      <div class="ctr">
+        <div class="ic">🏛️</div>
+        <div class="nf"><div class="lb">资助管理中心</div><div class="vl">户籍所在地县（市、区）教育局</div></div>
+      </div>
+      <div class="ctr">
+        <div class="ic">🎓</div>
+        <div class="nf"><div class="lb">广东金融学院</div><div class="vl">国际教育学院 · 粤心助梦突击队</div></div>
+      </div>
+      <div class="ctr">
+        <div class="ic">🌐</div>
+        <div class="nf"><div class="lb">国开行系统</div><div class="vl"><a href="https://sls.cdb.com.cn" target="_blank">sls.cdb.com.cn</a></div></div>
+      </div>
+    </div>
+
+    <div class="sb">
+      <h4>📱 关注我们</h4>
+      <p class="ht2">扫码关注，获取最新政策解读和活动动态</p>
+      <div class="sg">
+        <div class="sc">
+          <div class="ic"><svg fill="#000000" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></div>
+          <div class="nm2">抖音</div>
+          <img src="qr-douyin.jpg" alt="抖音">
+          <div class="st2">扫码</div>
+        </div>
+        <div class="sc">
+          <div class="ic"><svg fill="#07C160" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213 0 .163.13.295.29.295a.326.326 0 0 0 .167-.054l1.903-1.114a.864.864 0 0 1 .717-.098 10.16 10.16 0 0 0 2.837.403c.276 0 .543-.027.811-.05-.857-2.578.157-4.972 1.932-6.446 1.703-1.415 3.882-1.98 5.853-1.838-.576-3.583-4.196-6.348-8.596-6.348zM5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178 1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18zm5.34 2.867c-1.797-.052-3.746.512-5.28 1.786-1.72 1.428-2.687 3.72-1.78 6.22.942 2.453 3.666 4.229 6.884 4.229.826 0 1.622-.12 2.361-.336a.722.722 0 0 1 .598.082l1.584.926a.272.272 0 0 0 .14.047c.134 0 .24-.111.24-.247 0-.06-.023-.12-.038-.177l-.327-1.233a.582.582 0 0 1-.023-.156.49.49 0 0 1 .201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.656-6.088V8.89c-.135-.01-.27-.027-.407-.03zm-2.53 3.274c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983.976.976 0 0 1-.969-.983c0-.542.434-.982.97-.982zm4.844 0c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983.976.976 0 0 1-.969-.983c0-.542.434-.982.969-.982z"/></svg></div>
+          <div class="nm2">视频号</div>
+          <img src="qr-wechat.jpg" alt="视频号">
+          <div class="st2">扫码</div>
+        </div>
+        <div class="sc">
+          <div class="ic"><svg fill="#07C160" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213 0 .163.13.295.29.295a.326.326 0 0 0 .167-.054l1.903-1.114a.864.864 0 0 1 .717-.098 10.16 10.16 0 0 0 2.837.403c.276 0 .543-.027.811-.05-.857-2.578.157-4.972 1.932-6.446 1.703-1.415 3.882-1.98 5.853-1.838-.576-3.583-4.196-6.348-8.596-6.348zM5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178 1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18zm5.34 2.867c-1.797-.052-3.746.512-5.28 1.786-1.72 1.428-2.687 3.72-1.78 6.22.942 2.453 3.666 4.229 6.884 4.229.826 0 1.622-.12 2.361-.336a.722.722 0 0 1 .598.082l1.584.926a.272.272 0 0 0 .14.047c.134 0 .24-.111.24-.247 0-.06-.023-.12-.038-.177l-.327-1.233a.582.582 0 0 1-.023-.156.49.49 0 0 1 .201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.656-6.088V8.89c-.135-.01-.27-.027-.407-.03zm-2.53 3.274c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983.976.976 0 0 1-.969-.983c0-.542.434-.982.97-.982zm4.844 0c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983.976.976 0 0 1-.969-.983c0-.542.434-.982.969-.982z"/></svg></div>
+          <div class="nm2">公众号</div>
+          <img src="qr-gongzhonghao.jpg" alt="公众号">
+          <div class="st2">扫码</div>
+        </div>
+        <div class="sc">
+          <div class="ic"><svg fill="#FF2442" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M22.405 9.879c.002.016.01.02.07.019h.725a.797.797 0 0 0 .78-.972.794.794 0 0 0-.884-.618.795.795 0 0 0-.692.794c0 .101-.002.666.001.777zm-11.509 4.808c-.203.001-1.353.004-1.685.003a2.528 2.528 0 0 1-.766-.126.025.025 0 0 0-.03.014L7.7 16.127a.025.025 0 0 0 .01.032c.111.06.336.124.495.124.66.01 1.32.002 1.981 0 .01 0 .02-.006.023-.015l.712-1.545a.025.025 0 0 0-.024-.036zM.477 9.91c-.071 0-.076.002-.076.01a.834.834 0 0 0-.01.08c-.027.397-.038.495-.234 3.06-.012.24-.034.389-.135.607-.026.057-.033.042.003.112.046.092.681 1.523.787 1.74.008.015.011.02.017.02.008 0 .033-.026.047-.044.147-.187.268-.391.371-.606.306-.635.44-1.325.486-1.706.014-.11.021-.22.03-.33l.204-2.616.022-.293c.003-.029 0-.033-.03-.034zm7.203 3.757a1.427 1.427 0 0 1-.135-.607c-.004-.084-.031-.39-.235-3.06a.443.443 0 0 0-.01-.082c-.004-.011-.052-.008-.076-.008h-1.48c-.03.001-.034.005-.03.034l.021.293c.076.982.153 1.964.233 2.946.05.4.186 1.085.487 1.706.103.215.223.419.37.606.015.018.037.051.048.049.02-.003.742-1.642.804-1.765.036-.07.03-.055.003-.112zm3.861-.913h-.872a.126.126 0 0 1-.116-.178l1.178-2.625a.025.025 0 0 0-.023-.035l-1.318-.003a.148.148 0 0 1-.135-.21l.876-1.954a.025.025 0 0 0-.023-.035h-1.56c-.01 0-.02.006-.024.015l-.926 2.068c-.085.169-.314.634-.399.938a.534.534 0 0 0-.02.191.46.46 0 0 0 .23.378.981.981 0 0 0 .46.119h.59c.041 0-.688 1.482-.834 1.972a.53.53 0 0 0-.023.172.465.465 0 0 0 .23.398c.15.092.342.12.475.12l1.66-.001c.01 0 .02-.006.023-.015l.575-1.28a.025.025 0 0 0-.024-.035zm-6.93-4.937H3.1a.032.032 0 0 0-.034.033c0 1.048-.01 2.795-.01 6.829 0 .288-.269.262-.28.262h-.74c-.04.001-.044.004-.04.047.001.037.465 1.064.555 1.263.01.02.03.033.051.033.157.003.767.009.938-.014.153-.02.3-.06.438-.132.3-.156.49-.419.595-.765.052-.172.075-.353.075-.533.002-2.33 0-4.66-.007-6.991a.032.032 0 0 0-.032-.032zm11.784 6.896c0-.014-.01-.021-.024-.022h-1.465c-.048-.001-.049-.002-.05-.049v-4.66c0-.072-.005-.07.07-.07h.863c.08 0 .075.004.075-.074V8.393c0-.082.006-.076-.08-.076h-3.5c-.064 0-.075-.006-.075.073v1.445c0 .083-.006.077.08.077h.854c.075 0 .07-.004.07.07v4.624c0 .095.008.084-.085.084-.37 0-1.11-.002-1.304 0-.048.001-.06.03-.06.03l-.697 1.519s-.014.025-.008.036c.006.01.013.008.058.008 1.748.003 3.495.002 5.243.002.03-.001.034-.006.035-.033v-1.539zm4.177-3.43c0 .013-.007.023-.02.024-.346.006-.692.004-1.037.004-.014-.002-.022-.01-.022-.024-.005-.434-.007-.869-.01-1.303 0-.072-.006-.071.07-.07l.733-.003c.041 0 .081.002.12.015.093.025.16.107.165.204.006.431.002 1.153.001 1.153zm2.67.244a1.953 1.953 0 0 0-.883-.222h-.18c-.04-.001-.04-.003-.042-.04V10.21c0-.132-.007-.263-.025-.394a1.823 1.823 0 0 0-.153-.53 1.533 1.533 0 0 0-.677-.71 2.167 2.167 0 0 0-1-.258c-.153-.003-.567 0-.72 0-.07 0-.068.004-.068-.065V7.76c0-.031-.01-.041-.046-.039H17.93s-.016 0-.023.007c-.006.006-.008.012-.008.023v.546c-.008.036-.057.015-.082.022h-.95c-.022.002-.028.008-.03.032v1.481c0 .09-.004.082.082.082h.913c.082 0 .072.128.072.128V11.19s.003.117-.06.117h-1.482c-.068 0-.06.082-.06.082v1.445s-.01.068.064.068h1.457c.082 0 .076-.006.076.079v3.225c0 .088-.007.081.082.081h1.43c.09 0 .082.007.082-.08v-3.27c0-.029.006-.035.033-.035l2.323-.003c.098 0 .191.02.28.061a.46.46 0 0 1 .274.407c.008.395.003.79.003 1.185 0 .259-.107.367-.33.367h-1.218c-.023.002-.029.008-.028.033.184.437.374.871.57 1.303a.045.045 0 0 0 .04.026c.17.005.34.002.51.003.15-.002.517.004.666-.01a2.03 2.03 0 0 0 .408-.075c.59-.18.975-.698.976-1.313v-1.981c0-.128-.01-.254-.034-.38 0 .078-.029-.641-.724-.998z"/></svg></div>
+          <div class="nm2">小红书</div>
+          <img src="qr-xiaohongshu.jpg" alt="小红书">
+          <div class="st2">扫码</div>
+        </div>
+        <div class="sc">
+          <div class="ic"><svg fill="#E6162D" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M10.098 20.323c-3.977.391-7.414-1.406-7.672-4.02-.259-2.609 2.759-5.047 6.74-5.441 3.979-.394 7.413 1.404 7.671 4.018.259 2.6-2.759 5.049-6.737 5.439l-.002.004zM9.05 17.219c-.384.616-1.208.884-1.829.602-.612-.279-.793-.991-.406-1.593.379-.595 1.176-.861 1.793-.601.622.263.82.972.442 1.592zm1.27-1.627c-.141.237-.449.353-.689.253-.236-.09-.313-.361-.177-.586.138-.227.436-.346.672-.24.239.09.315.36.18.601l.014-.028zm.176-2.719c-1.893-.493-4.033.45-4.857 2.118-.836 1.704-.026 3.591 1.886 4.21 1.983.64 4.318-.341 5.132-2.179.8-1.793-.201-3.642-2.161-4.149zm7.563-1.224c-.346-.105-.57-.18-.405-.615.375-.977.42-1.804 0-2.404-.781-1.112-2.915-1.053-5.364-.03 0 0-.766.331-.571-.271.376-1.217.315-2.224-.27-2.809-1.338-1.337-4.869.045-7.888 3.08C1.309 10.87 0 13.273 0 15.348c0 3.981 5.099 6.395 10.086 6.395 6.536 0 10.888-3.801 10.888-6.82 0-1.822-1.547-2.854-2.915-3.284v.01zm1.908-5.092c-.766-.856-1.908-1.187-2.96-.962-.436.09-.706.511-.616.932.09.42.511.691.932.602.511-.105 1.067.044 1.442.465.376.421.466.977.316 1.473-.136.406.089.856.51.992.405.119.857-.105.992-.512.33-1.021.12-2.178-.646-3.035l.03.045zm2.418-2.195c-1.576-1.757-3.905-2.419-6.054-1.968-.496.104-.812.587-.706 1.081.104.496.586.813 1.082.707 1.532-.331 3.185.15 4.296 1.383 1.112 1.246 1.429 2.943.947 4.416-.165.48.106 1.007.586 1.157.479.165.991-.104 1.157-.586.675-2.088.241-4.478-1.338-6.235l.03.045z"/></svg></div>
+          <div class="nm2">微博</div>
+          <img src="qr-weibo.jpg" alt="微博">
+          <div class="st2">扫码</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<footer>
+  <div class="footer-logos">
+    <img src="logo-gduf.png" alt="广东金融学院">
+    <img src="logo-intl.png" alt="国际教育学院">
+    <img src="logo-project.png" alt="百千万工程">
+    <img src="logo-heart.png" alt="粤心助梦">
+    <img src="logo-team.png" alt="粤心助梦">
+  </div>
+  <p><strong>粤心助梦</strong> · 广东金融学院国际教育学院奖助贷中心</p>
+  <p>2026年「国家资助和助学贷款政策下乡行」暑期社会实践项目</p>
+  <p style="font-size:11px;margin-top:4px;opacity:0.6">具体政策以官方发布为准 · 咨询请拨打 95593</p>
+</footer>
+
+<script>
+// Menu toggle + overlay
+var mt=document.getElementById('menuToggle');
+var nv=document.getElementById('nav');
+var ov=document.getElementById('navOverlay');
+mt.addEventListener('click',function(){
+  nv.classList.toggle('open');ov.classList.toggle('open');mt.classList.toggle('open');
+});
+// Close nav on link click
+document.querySelectorAll('nav a').forEach(function(a){
+  a.addEventListener('click',function(){
+    nv.classList.remove('open');ov.classList.remove('open');mt.classList.remove('open');
+  });
+});
+// Close nav on overlay click
+ov.addEventListener('click',function(){
+  nv.classList.remove('open');ov.classList.remove('open');mt.classList.remove('open');
+});
+
+// Active nav highlight
+var ss=document.querySelectorAll('section[id]');
+var nl=document.querySelectorAll('nav a');
+var ob=new IntersectionObserver(function(e){
+  e.forEach(function(e){
+    if(e.isIntersecting){
+      nl.forEach(function(l){l.classList.remove('act')});
+      var q=document.querySelector('nav a[href="#'+e.target.id+'"]');
+      if(q)q.classList.add('act');
+    }
+  });
+},{rootMargin:'-40% 0px -55% 0px'});
+ss.forEach(function(s){ob.observe(s)});
+
+// Calculator
+function uy(){
+  var lv=document.getElementById('eduLevel').value;
+  var s=document.getElementById('eduYears');s.innerHTML='';
+  var o=lv==='ug'?[{v:4,t:'4年（普通本科）'},{v:5,t:'5年（医学/建筑）'}]
+    :lv==='college'?[{v:2,t:'2年'},{v:3,t:'3年（普通专科）'}]
+    :lv==='m'?[{v:2,t:'2年'},{v:3,t:'3年'}]
+    :[{v:3,t:'3年'},{v:4,t:'4年'},{v:5,t:'5年'}];
+  o.forEach(function(x){
+    var opt=document.createElement('option');opt.value=x.v;opt.textContent=x.t;
+    if((lv==='ug'&&x.v===4)||(lv==='college'&&x.v===3)||(lv==='m'&&x.v===3)||(lv==='ph'&&x.v===4))opt.selected=true;
+    s.appendChild(opt);
+  });
+  var ai=document.getElementById('loanAmount');
+  ai.max=(lv==='ug'||lv==='college')?'20000':'25000';
+  if(parseFloat(ai.value)>parseFloat(ai.max))ai.value=ai.max==='20000'?'12000':'15000';
+  c();
+}
+function c(){
+  var a=parseFloat(document.getElementById('loanAmount').value)||12000;
+  var y=parseInt(document.getElementById('eduYears').value)||4;
+  var r=parseFloat(document.getElementById('interestRate').value)||3.25;
+  var t=a*y,rd=r/100,gy=t*rd,gm=gy/12;
+  var rm=10*12,mr=rd/12,cp=Math.pow(1+mr,rm);
+  var mp=cp>1?t*(mr*cp)/(cp-1):t/rm;
+  var ti=gy*5+(mp*rm-t);
+  document.getElementById('rTotal').textContent=t.toLocaleString()+' 元';
+  document.getElementById('rSchool').textContent='0 元（国家贴息）';
+  document.getElementById('rGraceYear').textContent=Math.round(gy).toLocaleString()+' 元';
+  document.getElementById('rGraceMonth').textContent=Math.round(gm).toLocaleString()+' 元';
+  document.getElementById('rRepayMonth').textContent=Math.round(mp).toLocaleString()+' 元';
+  document.getElementById('rTotalInterest').textContent=Math.round(ti).toLocaleString()+' 元';
+}
+document.getElementById('eduLevel').addEventListener('change',uy);
+document.getElementById('eduYears').addEventListener('change',c);
+document.getElementById('loanAmount').addEventListener('input',c);
+document.getElementById('interestRate').addEventListener('input',c);
+uy();
+document.querySelectorAll('.cd').forEach(function(d){
+  d.addEventListener('click',function(){
+    var idx=parseInt(this.getAttribute('data-i'));
+    document.getElementById('cTrack').style.transform='translateX(-'+idx*100+'%)';
+    document.querySelectorAll('.cd').forEach(function(x){x.classList.remove('act')});
+    this.classList.add('act');
+  });
+});
+</script>
+</body>
+</html>

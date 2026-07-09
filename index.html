@@ -232,32 +232,44 @@ nav a.act{color:var(--white);background:var(--accent)}
   border:none;cursor:pointer;transition:all .3s;padding:0;
 }
 .cd.act{background:var(--accent);width:24px;border-radius:4px}
-.ag{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.ag{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .ac{
   border:var(--card-border);border-radius:var(--radius-lg);
-  padding:24px 20px;background:var(--white);transition:all .25s;
+  background:var(--white);transition:all .25s;
   box-shadow:var(--card-shadow);display:flex;flex-direction:column;
-  position:relative;overflow:hidden;
+  padding:20px;position:relative;
 }
-.ac::before{
-  content:'';position:absolute;top:0;left:0;right:0;height:3px;
-  background:linear-gradient(90deg,var(--accent),var(--accent2),var(--accent3));
-  opacity:0;transition:opacity .25s;
-}
-.ac:hover::before{opacity:1}
 .ac:hover{border-color:rgba(255,79,0,0.2);transform:translateY(-3px);box-shadow:var(--card-hover-shadow);background:#fcfaf7}
-.ac .dt{font-size:11px;font-weight:600;color:var(--accent);margin-bottom:6px;display:inline-flex;align-items:center;gap:4px}
-.ac .dt .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);display:inline-block}
+.ac-tag{
+  display:inline-block;font-size:11px;font-weight:600;color:var(--muted);
+  background:var(--surface);padding:3px 10px;border-radius:12px;
+  margin-bottom:8px;align-self:flex-start;
+}
+.ac-tag-live{color:#fff;background:var(--accent)}
 .ac h4{font-size:15px;font-weight:600;color:var(--text);margin-bottom:6px}
 .ac p{font-size:13px;color:var(--muted);line-height:1.6;flex:1}
 .ac .lo{
-  display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--accent);
-  margin-top:12px;padding:6px 14px;border:1px solid rgba(255,79,0,0.15);border-radius:20px;
+  display:inline-flex;align-items:center;gap:2px;font-size:12px;color:var(--accent);
+  margin-top:10px;padding:5px 12px;border:1px solid rgba(255,79,0,0.15);border-radius:20px;
   transition:all .2s;align-self:flex-start;
 }
 .ac .lo:hover{background:var(--accent-bg);text-decoration:none;border-color:var(--accent)}
-.ac .lo .arr2{font-size:12px;transition:transform .2s}
-.ac .lo:hover .arr2{transform:translateX(2px)}
+
+/* Activity video hero */
+.av{max-width:720px;margin:0 auto 36px}
+.av-inner{
+  border-radius:var(--radius-xl);overflow:hidden;
+  box-shadow:var(--card-hover-shadow);background:var(--white);
+  padding:16px;position:relative;
+}
+.av-label{
+  display:inline-flex;align-items:center;gap:4px;
+  font-size:11px;font-weight:600;color:var(--muted);
+  margin-bottom:10px;
+}
+.av-frame{width:100%;aspect-ratio:16/9;border-radius:var(--radius-lg);display:block}
+.av-caption{font-size:13px;color:var(--muted);text-align:center;margin-top:8px}
+.featured-article:hover{border-color:var(--accent)!important;box-shadow:var(--shadow-md)!important;transform:translateY(-1px)}
 
 /* ===== Calculator ===== */
 .cw2{
@@ -335,7 +347,7 @@ nav a.act{color:var(--white);background:var(--accent)}
 
 /* ===== Contact ===== */
 .ctw{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
-.ctl{display:flex;flex-direction:column;gap:8px}
+.ctl{display:flex;flex-direction:column;gap:8px;padding-top:28px}
 .ctr{
   display:flex;align-items:center;gap:12px;
   padding:14px 16px;border:var(--card-border);border-radius:var(--radius-lg);
@@ -357,11 +369,11 @@ nav a.act{color:var(--white);background:var(--accent)}
 .sb h4{font-size:16px;font-weight:600;color:var(--text);margin-bottom:4px}
 .sb .ht2{font-size:12px;color:var(--muted);margin-bottom:20px}
 .sg{
-  display:grid;grid-template-columns:repeat(3,1fr);gap:10px;
+  display:grid;grid-template-columns:repeat(3,1fr);gap:12px;
 }
 .sc{
   border:var(--card-border);border-radius:var(--radius-lg);
-  padding:16px 8px;text-align:center;background:var(--white);transition:all .25s;
+  padding:20px 12px 16px;text-align:center;background:var(--white);transition:all .25s;
 }
 .sc:hover{border-color:rgba(255,79,0,0.2);transform:translateY(-2px);box-shadow:var(--card-shadow);background:#fcfaf7}
 .sc .ic{font-size:24px;margin-bottom:4px}
@@ -737,56 +749,54 @@ footer strong{color:var(--text)}
 <section class="sec sec-alt" id="a">
 <div class="si">
   <div class="slb">ACTIVITIES</div>
-  <h2 class="stt">活动纪实</h2>
+    <h2 class="stt">活动纪实</h2>
 
-  <div class="cw">
-    <div class="ct" id="cTrack">
-      <div class="cs">
-        <div class="ph">📷</div>
-        <p>活动现场照片即将上线</p>
-        <p style="font-size:12px">后续补充宣讲会、入户走访等照片</p>
+    <!-- 活动纪实 - 视频展示区 -->
+    <div class="av">
+      <div class="av-inner">
+        <div class="av-label">🎬 集结视频</div>
+        <iframe src="//player.bilibili.com/player.html?bvid=BV17WMG69EUi&autoplay=0&high_quality=1" frameborder="0" allowfullscreen="true" class="av-frame"></iframe>
+        <p class="av-caption">粤心助梦突击队集结视频 · 点击播放</p>
       </div>
     </div>
-    <div class="cds">
-      <button class="cd act" data-i="0"></button>
-    </div>
-  </div>
 
-  <div style="max-width:680px;margin:24px auto 0;position:relative">
-    <div style="border-radius:16px;overflow:hidden;box-shadow:0 8px 30px rgba(255,79,0,0.1),0 2px 8px rgba(0,0,0,0.04);background:#1a1a2e;padding:4px">
-      <iframe src="//player.bilibili.com/player.html?bvid=BV17WMG69EUi&autoplay=0&high_quality=1" frameborder="0" allowfullscreen="true" style="width:100%;aspect-ratio:16/9;border-radius:12px;display:block"></iframe>
+    <!-- 精选推文 - 推荐阅读 -->
+    <div style="margin-bottom:28px">
+      <div style="font-size:13px;font-weight:600;color:var(--accent);margin-bottom:12px">📌 精选报道</div>
+      <a href="https://mp.weixin.qq.com/s/v5_VJDIg2HQsP9ZcG-zMDg" target="_blank" style="display:block;background:var(--white);border:1px solid var(--border);border-radius:var(--radius-lg);padding:20px 24px;text-decoration:none;transition:all .2s;box-shadow:var(--shadow-sm)" class="featured-article">
+        <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+          <div style="width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,#07c160,#06ad56);display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0">📱</div>
+          <div style="flex:1;min-width:0">
+            <div style="font-size:15px;font-weight:700;color:var(--text);margin-bottom:2px">粤心助梦 · 广宁中学对接会纪实</div>
+            <div style="font-size:13px;color:var(--muted)">广东金融学院 粤心助梦突击队 · 微信公众号</div>
+          </div>
+          <div style="font-size:13px;color:var(--accent);font-weight:500;white-space:nowrap">阅读全文 ›</div>
+        </div>
+      </a>
     </div>
-    <div style="display:flex;align-items:center;gap:8px;margin-top:12px;padding:0 4px">
-      <span style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--accent-bg);flex-shrink:0;font-size:14px">▶</span>
-      <p style="font-size:13px;color:var(--muted);flex:1">粤心助梦突击队集结完毕！前往广宁中学开展政策宣讲</p>
-    </div>
-  </div>
 
-  <div class="ag">
-    <div class="ac">
-      <div class="dt"><span class="dot"></span> 2026年7月</div>
-      <h4>整装待发</h4>
-      <p>团队集结完毕，前往广宁中学开展宣讲。</p>
-    </div>
-    <div class="ac">
-      <div class="dt"><span class="dot"></span> 进行中</div>
-      <h4>广宁中学对接会</h4>
-      <p>与校方召开合作对接会，落实安排。</p>
-      <a class="lo" href="#" onclick="alert('推文链接待补充');return false"><span class="arr2">→</span> 查看相关推文</a>
-    </div>
-    <div class="ac">
-      <div class="dt"><span class="dot"></span> 进行中</div>
-      <h4>入户走访</h4>
-      <p>走进学生家庭，面对面宣传政策。</p>
-      <a class="lo" href="#" onclick="alert('推文链接待补充');return false"><span class="arr2">→</span> 查看相关推文</a>
-    </div>
-    <div class="ac">
-      <div class="dt"><span class="dot"></span> 即将上线</div>
-      <h4>新媒体宣传</h4>
-      <p>短视频、公众号同步更新。</p>
+    <!-- 活动时间线 - 统一卡片风格 -->
+    <div style="font-size:13px;font-weight:600;color:var(--accent);margin-bottom:12px">📅 活动进展</div>
+    <div class="ag">
+      <div class="ac">
+        <span class="ac-tag">2026年7月</span>
+        <h4>整装待发</h4>
+        <p>团队集结完毕，前往广宁中学开展宣讲。</p>
+      </div>
+      <div class="ac">
+        <span class="ac-tag ac-tag-live">进行中</span>
+        <h4>广宁中学对接会</h4>
+        <p>与校方召开合作对接会，落实宣讲安排。</p>
+        <a class="lo" href="https://mp.weixin.qq.com/s/v5_VJDIg2HQsP9ZcG-zMDg" target="_blank">查看相关推文 ›</a>
+      </div>
+      <div class="ac">
+        <span class="ac-tag ac-tag-live">进行中</span>
+        <h4>入户走访</h4>
+        <p>走进学生家庭，面对面宣传政策。</p>
+        <a class="lo" href="#" onclick="alert('推文链接待补充');return false">查看相关推文 ›</a>
+      </div>
     </div>
   </div>
-</div>
 </section>
 
 <!-- Calculator -->
@@ -954,12 +964,12 @@ footer strong{color:var(--text)}
           <img src="qr-weibo.jpg" alt="微博">
           <div class="st2">扫码</div>
         </div>
-        <!-- B站 -->
+        <!-- 哔哩哔哩 -->
         <div class="sc">
           <div class="ic"><svg fill="#00A1D6" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.813 4.653h.854c1.51.054 2.769.578 3.773 1.574 1.004.995 1.524 2.249 1.56 3.76v7.36c-.036 1.51-.556 2.769-1.56 3.773s-2.262 1.524-3.773 1.56H5.333c-1.51-.036-2.769-.556-3.773-1.56S.036 18.858 0 17.347v-7.36c.036-1.511.556-2.765 1.56-3.76 1.004-.996 2.262-1.52 3.773-1.574h.774l-1.174-1.12a1.234 1.234 0 0 1-.373-.906c0-.356.124-.658.373-.907l.027-.027c.267-.249.573-.373.92-.373.347 0 .653.124.92.373L9.653 4.44c.071.071.134.142.187.213h4.267a.836.836 0 0 1 .16-.213l2.853-2.747c.267-.249.573-.373.92-.373.347 0 .662.151.929.4.267.249.391.551.391.907 0 .355-.124.657-.373.906zM5.333 7.24c-.746.018-1.373.276-1.88.773-.506.498-.769 1.13-.786 1.894v7.52c.017.764.28 1.395.786 1.893.507.498 1.134.756 1.88.773h13.334c.746-.017 1.373-.275 1.88-.773.506-.498.769-1.129.786-1.893v-7.52c-.017-.765-.28-1.396-.786-1.894-.507-.497-1.134-.755-1.88-.773zM8 11.107c.373 0 .684.124.933.373.25.249.383.569.4.96v1.173c-.017.391-.15.711-.4.96-.249.25-.56.374-.933.374s-.684-.125-.933-.374c-.25-.249-.383-.569-.4-.96V12.44c0-.373.129-.689.386-.947.258-.257.574-.386.947-.386zm8 0c.373 0 .684.124.933.373.25.249.383.569.4.96v1.173c-.017.391-.15.711-.4.96-.249.25-.56.374-.933.374s-.684-.125-.933-.374c-.25-.249-.383-.569-.4-.96V12.44c.017-.391.15-.711.4-.96.249-.249.56-.373.933-.373Z"/></svg></div>
-          <div class="nm2">B站</div>
-          <div class="qr-placeholder">⏳</div>
-          <div class="st2">即将上线</div>
+          <div class="nm2">哔哩哔哩</div>
+          <img src="qr-bilibili.jpg" alt="哔哩哔哩">
+          <div class="st2">扫码</div>
         </div>
       </div>
     </div>
